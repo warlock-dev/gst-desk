@@ -110,6 +110,10 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--tint)}
 </style>
 <script>try{const t=localStorage.getItem('gstdesk.theme');if(t)document.documentElement.classList.add(t)}catch{}
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>window.gstBoot=new Promise(r=>window.gstBootDone=r);</script>
+<script src="firebase-config.js"></script>
+<script>if(!window.FIREBASE_CONFIG||!window.FIREBASE_CONFIG.apiKey)window.gstBootDone()</script>
+<script type="module" src="firebase-shim.js"></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -374,7 +378,7 @@ async function whoGate(){
  const staff=D().staff.map(s=>s.name).filter(Boolean).sort();
  const got=await ask('Who is making this change?',`<p class="mute" style="margin-top:0">Type your name. The owner sees who added, changed or deleted each entry.</p>
  ${staff.length?`<div class="row" style="margin-bottom:10px">${staff.map(n=>`<button class="sm namebtn" type="button" data-name="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
- <label>Your name<input id="who_name" value="${esc(S.lastWho)}" autocomplete="name"></label>`,'Continue','Cancel');
+ <label>Your name<input id="who_name" value="${esc(S.lastWho||window.gstUserName||'')}" autocomplete="name"></label>`,'Continue','Cancel');
  if(got===false)return false;const name=String(got||'').trim();if(name.length<2){toast('Please type your name to make changes');return false}
  S.who=name;S.whoAt=Date.now();S.lastWho=name;nav();try{localStorage.setItem('gstdesk.who',name)}catch{}return true}
 
@@ -927,7 +931,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='restore'&&t.files[0]){const fr=new FileReader();fr.onload=async()=>{try{const j=JSON.parse(fr.result);if(j.app!=='gst-desk')throw 0;if(!(await ask('Restore this backup?',`Adds or overwrites records from ${esc(j.saved?.slice(0,10)||'the file')}. Records not in the file are kept.`,'Restore')))return;S.who='Owner';let n=0;for(const c of COLS)if(c!=='log')for(const o of j.data[c]||[]){await put(c,o,false);n++}toast(`Restored ${n} records`)}catch{toast('That file is not a GST desk backup')}t.value=''};fr.readAsText(t.files[0])}});
 
 /* ---------- start ---------- */
-clearHash();route();initCloud();
+clearHash();route();(window.gstBoot||Promise.resolve()).then(initCloud);
 }
 </script>
 </body>

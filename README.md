@@ -20,3 +20,11 @@ The full version inside Claude saves online, lets staff (Prakash, Sonu…) add e
 - `index.html` – the whole app (one file, no build step).
 
 GST rates and due dates were checked in December 2026. Confirm big decisions with your CA.
+
+## Save online with Firebase (optional)
+
+1. In the [Firebase console](https://console.firebase.google.com) create a project, add a **Web app**, and copy its config into `firebase-config.js`. Put the owner's and staff's Google emails there too.
+2. **Authentication › Sign-in method**: turn on **Google**. **Authentication › Settings › Authorized domains**: add `warlock-dev.github.io`.
+3. **Firestore Database**: create a database, open **Rules**, paste `firestore.rules` (with the same emails) and publish.
+
+Everyone signs in once with Google on each device. The owner sees everything and the staff log without being asked for a name; staff pick their name before each change.

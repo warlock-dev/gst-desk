@@ -67,7 +67,7 @@ main{padding:22px clamp(14px,3vw,34px) 70px;max-width:1200px;width:100%}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
 td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--tint)}
 .alert{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;margin-bottom:8px}
 .alert b{display:block}.alert .grow{flex:1}
@@ -79,7 +79,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--tint)}
 .sheet .head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .x{background:transparent;font-size:24px;padding:0 12px}
 .lines td{padding:4px;border:0}.lines input,.lines select{min-height:42px;padding:6px 8px}
-.tot{display:grid;grid-template-columns:1fr auto;gap:4px 18px;font-variant-numeric:tabular-nums}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px 18px}
 .tot .t{font-weight:800;font-size:20px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:90;display:grid;gap:8px}
 #toast div{background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2)}
@@ -196,7 +196,7 @@ async function del(col,id){const o=D()[col].find(x=>x.id===id);D()[col]=D()[col]
  if(!S.demo&&base){try{await base.collection(col).doc(id).delete()}catch(e){toast('Delete failed: '+(e?.code||e?.message||e))}}
  if(o)await logIt('deleted',col,o)}
 async function initCloud(){
- if(!window.claude?.use){S.mode='local';S.owner=true;render();return}
+ if(!window.claude?.use){dl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:'text/plain'});const u=URL.createObjectURL(b);const x=document.createElement('a');x.href=u;x.download=filename;document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}};S.mode='local';S.owner=true;render();return}
  const timer=setTimeout(()=>{if(S.mode==='loading'){S.mode='local';render()}},10000);
  let u=null;try{dl=await claude.use('downloads')}catch{}
  try{u=await claude.use('user');S.owner=u?((await u.isOwner())??false):false}catch{S.owner=false}

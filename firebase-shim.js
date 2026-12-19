@@ -47,6 +47,7 @@ else {
     document.getElementById('fbgate')?.remove();
     if (started) return; started = true;
     window.gstUserName = owner ? '' : (u.displayName || '').split(' ')[0];
+    window.gstUserEmail = owner ? '' : u.email;
     const dl = { save: async ({ filename, data }) => { const b = data instanceof Blob ? data : new Blob([data], { type: 'text/plain' }); const url = URL.createObjectURL(b); const a = document.createElement('a'); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 8000); } };
     window.claude = { use: async n => n === 'db' ? db : n === 'downloads' ? dl : n === 'user' ? { isOwner: async () => owner, id: async () => u.uid } : null };
     done && done();

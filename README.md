@@ -6,6 +6,8 @@ A calm, simple GST billing desk for three separate businesses:
 - **Crushing** – sales and purchases, boulders received, crushed and produced, challans and invoices.
 - **Contracting** – work orders, RA bills, purchases, 2% GST TDS and income-tax TDS on government work.
 
+- **Bank analyser** – drop in your bank statements (SBI and most net-banking PDFs, Excel or CSV). It sorts every entry party-wise and under heads, tracks tender EMD and refunds, checks overdraft interest and flags what an accountant would ask about (TDS, unexplained credits, cash limits, statement gaps). Statements are read in the browser and never leave the device.
+
 Each business shows its own GST to pay for the month (output tax, RCM, input credit set-off, interest and late fee), due dates for GSTR-1, GSTR-3B, PMT-06 and GSTR-9, and PDF invoices and challans.
 
 ## Open it
@@ -18,6 +20,7 @@ The full version inside Claude saves online, lets staff (Prakash, Sonu…) add e
 ## Files
 
 - `index.html` – the whole app (one file, no build step).
+- `REVIEW.md` – the latest critical review: what was wrong, what changed, what is next.
 
 GST rates and due dates were checked in December 2026. Confirm big decisions with your CA.
 
